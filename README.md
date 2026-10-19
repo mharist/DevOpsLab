@@ -1,9 +1,9 @@
 # 🛡️ Human-Written vs. AI-Generated Code: Reliability, Vulnerabilities & Complexity
 
-[![CI - Backend & Frontend Validation](https://github.com/anqaic/ai-code-security-inspector/actions/workflows/ci.yml/badge.svg)](https://github.com/anqaic/ai-code-security-inspector/actions/workflows/ci.yml)
-[![CD - Deploy to GitHub Pages](https://github.com/anqaic/ai-code-security-inspector/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/anqaic/ai-code-security-inspector/actions/workflows/deploy-pages.yml)
-[![Security & SAST Audit](https://github.com/anqaic/ai-code-security-inspector/actions/workflows/security-audit.yml/badge.svg)](https://github.com/anqaic/ai-code-security-inspector/actions/workflows/security-audit.yml)
-[![Model & Feature Invariant Regression](https://github.com/anqaic/ai-code-security-inspector/actions/workflows/feature-regression.yml/badge.svg)](https://github.com/anqaic/ai-code-security-inspector/actions/workflows/feature-regression.yml)
+[![CI - Backend & Frontend Validation](https://github.com/mharist/DevOpsLab/actions/workflows/ci.yml/badge.svg)](https://github.com/mharist/DevOpsLab/actions/workflows/ci.yml)
+[![CD - Deploy to GitHub Pages](https://github.com/mharist/DevOpsLab/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/mharist/DevOpsLab/actions/workflows/deploy-pages.yml)
+[![Security & SAST Audit](https://github.com/mharist/DevOpsLab/actions/workflows/security-audit.yml/badge.svg)](https://github.com/mharist/DevOpsLab/actions/workflows/security-audit.yml)
+[![Model & Feature Invariant Regression](https://github.com/mharist/DevOpsLab/actions/workflows/feature-regression.yml/badge.svg)](https://github.com/mharist/DevOpsLab/actions/workflows/feature-regression.yml)
 
 > **Landmark Research Implementation (IEEE ISSRE 2025 Extension)**  
 > Explainable Early-Warning Detection and Localization of Security Vulnerabilities and Defects in AI-Generated Code across 1.97 Million Functions.
