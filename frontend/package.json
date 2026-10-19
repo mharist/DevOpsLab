@@ -4,7 +4,7 @@
   "description": "Human vs. AI Code Reliability & Vulnerability Inspector (ISSRE 2025)",
   "scripts": {
     "start": "ng serve --port 4200",
-    "build": "ng build"
+    "build": "ng build --base-href /DevOpsLab/"
   },
   "dependencies": {
     "@angular/animations": "^18.0.0",
@@ -22,6 +22,7 @@
   "devDependencies": {
     "@angular/cli": "^18.0.0",
     "@angular/compiler-cli": "^18.0.0",
-    "typescript": "^5.4.5"
+    "@angular-devkit/build-angular": "^18.0.0",
+    "typescript": "~5.4.5"
   }
 }

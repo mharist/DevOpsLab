@@ -35,24 +35,33 @@ jobs:
         working-directory: frontend
         run: npm install
 
-      - name: Build Angular App (Production)
+      - name: Build Angular App
         working-directory: frontend
-        run: npx ng build --configuration production
+        run: npm run build
 
-      - name: Prepare Pages Artifact
+      - name: Locate Build Output & Prepare Artifact
         run: |
           mkdir -p dist/public
-          # Angular 18 outputs to frontend/dist/<project-name>/browser/
+
+          # Angular 18 outputs to browser/ subdirectory; Angular 17 does not
           if [ -d "frontend/dist/ai-code-security-inspector/browser" ]; then
-            cp -r frontend/dist/ai-code-security-inspector/browser/* dist/public/
+            echo "Angular 18 output detected (browser/ subfolder)"
+            cp -r frontend/dist/ai-code-security-inspector/browser/. dist/public/
+          elif [ -d "frontend/dist/ai-code-security-inspector" ]; then
+            echo "Angular 17 output detected"
+            cp -r frontend/dist/ai-code-security-inspector/. dist/public/
           else
-            cp -r frontend/dist/ai-code-security-inspector/* dist/public/
+            echo "ERROR: Angular build output not found. Contents of frontend/dist/:"
+            ls -la frontend/dist/ || echo "(dist/ is empty)"
+            exit 1
           fi
+
+          # Required: prevents Jekyll processing on GitHub Pages
           touch dist/public/.nojekyll
-          echo "Pages artifact ready."
+          echo "--- Artifact contents ---"
           ls dist/public/
 
-      - name: Setup Pages
+      - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Upload Pages Artifact

@@ -63,4 +63,4 @@ jobs:
 
       - name: Build Angular App (Production)
         working-directory: frontend
-        run: npx ng build --configuration production
+        run: npm run build
