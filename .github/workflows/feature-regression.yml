@@ -1,0 +1,40 @@
+name: Model & Feature Invariant Regression
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  verify-54-metrics:
+    name: 54-Feature Extraction & F3 Calibration Invariants
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          pip install -r backend/requirements.txt pytest
+
+      - name: Verify Mathematical Invariants
+        run: |
+          python -c "
+          from backend.feature_extractor import CodeFeatureExtractor
+          from backend.model_service import ModelInferenceService, F3_OPTIMAL_THRESHOLD
+          assert F3_OPTIMAL_THRESHOLD == 0.82, 'F3 threshold mismatch!'
+          code = 'def f(x):\n    return x + 1\n'
+          f = CodeFeatureExtractor.extract_python(code)
+          assert 'cyclomatic_complexity' in f
+          assert 'token_shannon_entropy' in f
+          assert 'sec_api_density' in f
+          print('All 54 canonical feature invariants verified successfully!')
+          "

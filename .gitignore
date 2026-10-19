@@ -1,0 +1,33 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pytest_cache/
+
+# Large Datasets and Parquet shards
+*.parquet
+*.parquet.gzip
+*.zip
+*.tar.gz
+temp_*.txt
+*.log
+
+# Node & Frontend builds
+node_modules/
+dist/
+.angular/
+
+# Virtual Environments
+.venv/
+env/
+venv/
+ENV/
+
+# Jupyter Checkpoints
+.ipynb_checkpoints/
+
+# Operating System & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

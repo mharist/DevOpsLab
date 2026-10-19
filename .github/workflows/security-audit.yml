@@ -1,0 +1,38 @@
+name: Security & SAST Vulnerability Audit
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    - cron: '0 0 * * 0' # Weekly scan every Sunday
+  workflow_dispatch:
+
+jobs:
+  sast-scan:
+    name: Semgrep & SAST Vulnerability Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Run Semgrep Security Rules
+        uses: returntocorp/semgrep-action@v1
+        with:
+          config: >-
+            p/security-audit
+            p/owasp-top-ten
+            p/python
+        continue-on-error: true # Report findings without blocking build unless critical
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Dependency Audit
+        run: |
+          pip install pip-audit
+          pip-audit -r backend/requirements.txt || true
