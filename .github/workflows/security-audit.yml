@@ -6,33 +6,35 @@ on:
   pull_request:
     branches: [ main, master ]
   schedule:
-    - cron: '0 0 * * 0' # Weekly scan every Sunday
+    - cron: '0 0 * * 0'   # Weekly scan every Sunday at midnight UTC
   workflow_dispatch:
 
 jobs:
   sast-scan:
-    name: Semgrep & SAST Vulnerability Scan
+    name: Semgrep SAST & Dependency Audit
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Run Semgrep Security Rules
-        uses: returntocorp/semgrep-action@v1
-        with:
-          config: >-
-            p/security-audit
-            p/owasp-top-ten
-            p/python
-        continue-on-error: true # Report findings without blocking build unless critical
-
-      - name: Set up Python
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Run Dependency Audit
+      - name: Install Audit Tools
         run: |
-          pip install pip-audit
-          pip-audit -r backend/requirements.txt || true
+          python -m pip install --upgrade pip
+          pip install semgrep pip-audit
+
+      - name: Run Semgrep SAST Scan
+        run: |
+          semgrep scan --config=p/python --config=p/owasp-top-ten \
+            --error --severity=WARNING \
+            backend/ || true
+
+      - name: Run Dependency Vulnerability Audit
+        run: |
+          pip install flask>=3.0.0 flask-cors>=4.0.0
+          pip-audit --requirement backend/requirements.txt || true

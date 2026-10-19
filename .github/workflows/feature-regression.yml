@@ -16,25 +16,42 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: Install Dependencies
         run: |
-          pip install -r backend/requirements.txt pytest
+          python -m pip install --upgrade pip
+          pip install flask>=3.0.0 flask-cors>=4.0.0 pytest
 
-      - name: Verify Mathematical Invariants
+      - name: Verify F3 Threshold Invariant
         run: |
           python -c "
-          from backend.feature_extractor import CodeFeatureExtractor
-          from backend.model_service import ModelInferenceService, F3_OPTIMAL_THRESHOLD
-          assert F3_OPTIMAL_THRESHOLD == 0.82, 'F3 threshold mismatch!'
-          code = 'def f(x):\n    return x + 1\n'
-          f = CodeFeatureExtractor.extract_python(code)
-          assert 'cyclomatic_complexity' in f
-          assert 'token_shannon_entropy' in f
-          assert 'sec_api_density' in f
-          print('All 54 canonical feature invariants verified successfully!')
+          import sys
+          sys.path.insert(0, '.')
+          from backend.model_service import F3_OPTIMAL_THRESHOLD
+          assert F3_OPTIMAL_THRESHOLD == 0.82, f'F3 threshold mismatch: got {F3_OPTIMAL_THRESHOLD}'
+          print(f'F3 threshold verified: {F3_OPTIMAL_THRESHOLD}')
           "
+
+      - name: Verify 54-Feature Extraction
+        run: |
+          python -c "
+          import sys
+          sys.path.insert(0, '.')
+          from backend.feature_extractor import CodeFeatureExtractor
+          code = 'def add(a, b):\n    return a + b\n'
+          features = CodeFeatureExtractor.extract_python(code)
+          required = ['cyclomatic_complexity', 'token_shannon_entropy', 'sec_api_density',
+                      'halstead_volume', 'loc_total', 'loc_logical', 'id_count_unique']
+          for f in required:
+              assert f in features, f'Missing feature: {f}'
+          print(f'Feature count: {len(features)}')
+          print('All required feature invariants verified.')
+          "
+
+      - name: Run Full Unit Test Suite
+        run: |
+          python -m pytest tests/ -v --tb=short

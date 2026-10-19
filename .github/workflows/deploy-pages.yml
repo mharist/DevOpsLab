@@ -26,27 +26,31 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Set up Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Install Frontend Dependencies
+      - name: Install Angular Dependencies
         working-directory: frontend
         run: npm install
 
-      - name: Build Angular App
+      - name: Build Angular App (Production)
         working-directory: frontend
-        run: npm run build
-        env:
-          NODE_ENV: production
+        run: npx ng build --configuration production
 
       - name: Prepare Pages Artifact
         run: |
           mkdir -p dist/public
-          cp -r frontend/dist/ai-code-security-inspector/* dist/public/
+          # Angular 18 outputs to frontend/dist/<project-name>/browser/
+          if [ -d "frontend/dist/ai-code-security-inspector/browser" ]; then
+            cp -r frontend/dist/ai-code-security-inspector/browser/* dist/public/
+          else
+            cp -r frontend/dist/ai-code-security-inspector/* dist/public/
+          fi
           touch dist/public/.nojekyll
-          echo "Angular build deployed from frontend/dist/"
+          echo "Pages artifact ready."
+          ls dist/public/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
