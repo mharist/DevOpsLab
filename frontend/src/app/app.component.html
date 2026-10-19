@@ -8,28 +8,19 @@
       <div class="brand">
         <div class="brand-icon">🛡️</div>
         <div>
-          <div class="brand-title">Code Reliability Inspector</div>
+          <div class="brand-title">232012 Code Reliability Inspector</div>
           <div class="brand-subtitle">Human-Written vs. AI-Generated Code Analysis (ISSRE 2025)</div>
         </div>
       </div>
 
       <nav class="nav-tabs">
-        <button 
-          class="nav-tab" 
-          [class.active]="activeTab === 'inspector'" 
-          (click)="activeTab = 'inspector'">
+        <button class="nav-tab" [class.active]="activeTab === 'inspector'" (click)="activeTab = 'inspector'">
           <span>🔬</span> Live Inspector
         </button>
-        <button 
-          class="nav-tab" 
-          [class.active]="activeTab === 'benchmark'" 
-          (click)="activeTab = 'benchmark'">
+        <button class="nav-tab" [class.active]="activeTab === 'benchmark'" (click)="activeTab = 'benchmark'">
           <span>📊</span> Research Benchmark
         </button>
-        <button 
-          class="nav-tab" 
-          [class.active]="activeTab === 'matrix'" 
-          (click)="activeTab = 'matrix'">
+        <button class="nav-tab" [class.active]="activeTab === 'matrix'" (click)="activeTab = 'matrix'">
           <span>🎯</span> Top 3 & Prevention
         </button>
       </nav>
@@ -48,14 +39,15 @@
 
     <!-- TAB 1: LIVE CODE INSPECTOR -->
     <section *ngIf="activeTab === 'inspector'" class="tab-content animate-fade-in">
-      
+
       <!-- Top Banner Summary -->
       <div class="hero-strip glass-card">
         <div class="hero-text">
           <h2>Predictive Early-Warning Detection</h2>
           <p>
-            Evaluates 54 canonical structural, lexical, and security API features against our leaf-clamped XGBoost model 
-            calibrated at the optimal <strong class="text-highlight">F3 threshold (τ* = 0.82)</strong> with zero data leakage.
+            Evaluates 54 canonical structural, lexical, and security API features against our leaf-clamped XGBoost model
+            calibrated at the optimal <strong class="text-highlight">F3 threshold (τ* = 0.82)</strong> with zero data
+            leakage.
           </p>
         </div>
         <div class="hero-pills">
@@ -76,7 +68,7 @@
 
       <!-- Workspace: Code Editor & Analysis Result Panels -->
       <div class="inspector-grid">
-        
+
         <!-- LEFT: Code Editor Pane -->
         <div class="glass-card editor-card">
           <div class="card-header">
@@ -90,7 +82,8 @@
               <!-- Preset Samples -->
               <div class="control-group">
                 <label for="sampleSelect">Preset:</label>
-                <select id="sampleSelect" class="custom-select" [value]="selectedSampleId" (change)="onSampleSelect($event)">
+                <select id="sampleSelect" class="custom-select" [value]="selectedSampleId"
+                  (change)="onSampleSelect($event)">
                   <option *ngFor="let sample of samples" [value]="sample.id">
                     {{ sample.title }}
                   </option>
@@ -109,11 +102,8 @@
           </div>
 
           <div class="code-area-wrapper">
-            <textarea 
-              class="code-textarea" 
-              [(ngModel)]="codeSnippet" 
-              placeholder="Paste Python or Java function here..."
-              spellcheck="false">
+            <textarea class="code-textarea" [(ngModel)]="codeSnippet"
+              placeholder="Paste Python or Java function here..." spellcheck="false">
             </textarea>
           </div>
 
@@ -137,7 +127,7 @@
 
         <!-- RIGHT: Results & Explainability Pane -->
         <div class="results-pane" *ngIf="analysisResult">
-          
+
           <!-- 1. Risk Score & Verdict Card -->
           <div class="glass-card verdict-card" [ngClass]="'border-' + analysisResult.verdictColor">
             <div class="verdict-header">
@@ -158,9 +148,8 @@
             <!-- Probability Bar with F3 Threshold marker -->
             <div class="threshold-bar-container">
               <div class="threshold-track">
-                <div class="threshold-fill" 
-                     [style.width.%]="getRiskPercent()"
-                     [ngClass]="'bg-' + analysisResult.verdictColor">
+                <div class="threshold-fill" [style.width.%]="getRiskPercent()"
+                  [ngClass]="'bg-' + analysisResult.verdictColor">
                 </div>
                 <div class="threshold-marker" [style.left.%]="82">
                   <div class="marker-pin"></div>
@@ -176,13 +165,15 @@
               <h4>🛡️ Top 3 Vulnerabilities Screened (CWE)</h4>
               <span class="card-meta">Semgrep Security Suite Mapping</span>
             </div>
-            
+
             <div class="vulnerabilities-list">
-              <div *ngFor="let vuln of analysisResult.vulnerabilities" class="vuln-item" [class.item-vulnerable]="vuln.status === 'VULNERABLE'">
+              <div *ngFor="let vuln of analysisResult.vulnerabilities" class="vuln-item"
+                [class.item-vulnerable]="vuln.status === 'VULNERABLE'">
                 <div class="vuln-top">
                   <span class="cwe-pill">{{ vuln.cweId }}</span>
                   <span class="vuln-name">{{ vuln.name }}</span>
-                  <span class="badge" [class.badge-danger]="vuln.status === 'VULNERABLE'" [class.badge-success]="vuln.status !== 'VULNERABLE'">
+                  <span class="badge" [class.badge-danger]="vuln.status === 'VULNERABLE'"
+                    [class.badge-success]="vuln.status !== 'VULNERABLE'">
                     {{ vuln.status }}
                   </span>
                 </div>
@@ -205,7 +196,8 @@
               <div *ngFor="let defect of analysisResult.defects" class="defect-box">
                 <div class="defect-meta">
                   <span class="defect-category">{{ defect.category }}</span>
-                  <span class="defect-severity" [class.sev-high]="defect.severity === 'High'" [class.sev-med]="defect.severity === 'Medium'">
+                  <span class="defect-severity" [class.sev-high]="defect.severity === 'High'"
+                    [class.sev-med]="defect.severity === 'Medium'">
                     {{ defect.severity }}
                   </span>
                 </div>
@@ -234,13 +226,12 @@
 
                 <div class="shap-bar-wrapper">
                   <div class="shap-bar-track">
-                    <div class="shap-bar-fill" 
-                         [style.width.%]="(mathAbs(shap.contribution) / 2.5) * 100"
-                         [class.shap-positive]="shap.contribution > 0"
-                         [class.shap-negative]="shap.contribution < 0">
+                    <div class="shap-bar-fill" [style.width.%]="(mathAbs(shap.contribution) / 2.5) * 100"
+                      [class.shap-positive]="shap.contribution > 0" [class.shap-negative]="shap.contribution < 0">
                     </div>
                   </div>
-                  <span class="shap-value" [class.text-danger]="shap.contribution > 0" [class.text-success]="shap.contribution < 0">
+                  <span class="shap-value" [class.text-danger]="shap.contribution > 0"
+                    [class.text-success]="shap.contribution < 0">
                     {{ shap.contribution > 0 ? '+' : '' }}{{ shap.contribution }}
                   </span>
                 </div>
@@ -287,8 +278,10 @@
           <div class="glass-card section-card remediation-card">
             <div class="card-header-simple">
               <h4>💡 Prevention & Reduction Proposal</h4>
-              <span class="badge badge-danger" *ngIf="analysisResult.remediation.hasCriticalIssue">Action Required</span>
-              <span class="badge badge-success" *ngIf="!analysisResult.remediation.hasCriticalIssue">Verified Safe</span>
+              <span class="badge badge-danger" *ngIf="analysisResult.remediation.hasCriticalIssue">Action
+                Required</span>
+              <span class="badge badge-success" *ngIf="!analysisResult.remediation.hasCriticalIssue">Verified
+                Safe</span>
             </div>
 
             <div class="remediation-body">
@@ -312,11 +305,11 @@
 
     <!-- TAB 2: RESEARCH BENCHMARK -->
     <section *ngIf="activeTab === 'benchmark'" class="tab-content animate-fade-in">
-      
+
       <div class="benchmark-hero glass-card">
         <h2>ISSRE 2025 Empirical Benchmark (1,978,275 Functions)</h2>
         <p>
-          Comparative evaluation between Human Open-Source code and 3 Premier Large Language Models 
+          Comparative evaluation between Human Open-Source code and 3 Premier Large Language Models
           (ChatGPT, DeepSeek-Coder, and Qwen-Coder) across Python and Java.
         </p>
       </div>
@@ -348,7 +341,8 @@
 
           <div class="gen-footer">
             <p *ngIf="gen.includes('Human')">Complex algorithmic architectures, fewer high-severity sinks.</p>
-            <p *ngIf="!gen.includes('Human')">Compressed syntax, prone to missing boundary guards and hardcoded credentials.</p>
+            <p *ngIf="!gen.includes('Human')">Compressed syntax, prone to missing boundary guards and hardcoded
+              credentials.</p>
           </div>
         </div>
       </div>
@@ -375,21 +369,25 @@
                 <td><strong>{{ cat }}</strong></td>
                 <td>
                   <div class="bar-cell">
-                    <div class="table-bar bg-sky" [style.width.%]="benchmarkData.defectDistributions.human[i] * 1.5"></div>
+                    <div class="table-bar bg-sky" [style.width.%]="benchmarkData.defectDistributions.human[i] * 1.5">
+                    </div>
                     <span>{{ benchmarkData.defectDistributions.human[i] }}%</span>
                   </div>
                 </td>
                 <td>
                   <div class="bar-cell">
-                    <div class="table-bar bg-purple" [style.width.%]="benchmarkData.defectDistributions.ai[i] * 1.5"></div>
+                    <div class="table-bar bg-purple" [style.width.%]="benchmarkData.defectDistributions.ai[i] * 1.5">
+                    </div>
                     <span>{{ benchmarkData.defectDistributions.ai[i] }}%</span>
                   </div>
                 </td>
                 <td class="table-note">
-                  <span *ngIf="benchmarkData.defectDistributions.ai[i] > benchmarkData.defectDistributions.human[i]" class="tag-ai">
+                  <span *ngIf="benchmarkData.defectDistributions.ai[i] > benchmarkData.defectDistributions.human[i]"
+                    class="tag-ai">
                     AI Dominant (Unused vars, missing precondition checks)
                   </span>
-                  <span *ngIf="benchmarkData.defectDistributions.human[i] > benchmarkData.defectDistributions.ai[i]" class="tag-human">
+                  <span *ngIf="benchmarkData.defectDistributions.human[i] > benchmarkData.defectDistributions.ai[i]"
+                    class="tag-human">
                     Human Dominant (Interface complexity & algorithmic coupling)
                   </span>
                 </td>
@@ -434,37 +432,41 @@
 
     <!-- TAB 3: TOP 3 MATRIX & PREVENTION PROPOSALS -->
     <section *ngIf="activeTab === 'matrix'" class="tab-content animate-fade-in">
-      
+
       <div class="matrix-hero glass-card">
         <h2>Executive Answers & Actionable Prevention Proposal</h2>
-        <p>Detailed matrix covering the Top 3 Defects, Vulnerabilities, and Complexity dimensions along with engineering reductions.</p>
+        <p>Detailed matrix covering the Top 3 Defects, Vulnerabilities, and Complexity dimensions along with engineering
+          reductions.</p>
       </div>
 
       <div class="matrix-sections-grid">
-        
+
         <!-- CARD 1: TOP 3 DEFECTS -->
         <div class="glass-card matrix-card">
           <div class="matrix-header">
             <span class="matrix-badge bg-amber">Dimension 1</span>
             <h3>Top 3 Defects (ODC Taxonomy)</h3>
           </div>
-          
+
           <div class="matrix-item">
             <div class="item-title">1. Assignment / Declaration Inefficiencies (~43% AI)</div>
             <p>Redundant assignments, unused variables, and unreferenced imports that clutter maintainability.</p>
-            <div class="item-solution"><strong>Reduction:</strong> Enforce automated pre-commit linters (Ruff / PMD) with zero-tolerance for unused symbols.</div>
+            <div class="item-solution"><strong>Reduction:</strong> Enforce automated pre-commit linters (Ruff / PMD)
+              with zero-tolerance for unused symbols.</div>
           </div>
 
           <div class="matrix-item">
             <div class="item-title">2. Checking / Precondition Flaws (~35% AI)</div>
             <p>Failure to validate argument bounds, omission of None/null checks, and missing type validation.</p>
-            <div class="item-solution"><strong>Reduction:</strong> Introduce runtime type assertions (Pydantic / Objects.requireNonNull) and static type checking (mypy).</div>
+            <div class="item-solution"><strong>Reduction:</strong> Introduce runtime type assertions (Pydantic /
+              Objects.requireNonNull) and static type checking (mypy).</div>
           </div>
 
           <div class="matrix-item">
             <div class="item-title">3. Algorithm / Error Suppression (~21% AI)</div>
             <p>Silent exception swallowing (`except Exception: pass`) masking runtime network or database failures.</p>
-            <div class="item-solution"><strong>Reduction:</strong> Ban empty exception blocks via AST lint rules and enforce structured logging.</div>
+            <div class="item-solution"><strong>Reduction:</strong> Ban empty exception blocks via AST lint rules and
+              enforce structured logging.</div>
           </div>
         </div>
 
@@ -478,19 +480,22 @@
           <div class="matrix-item">
             <div class="item-title">1. CWE-89 & CWE-78: Injection Sinks (SQL & Command)</div>
             <p>Concatenating untrusted user inputs directly into SQL queries or system commands (`shell=True`).</p>
-            <div class="item-solution"><strong>Prevention:</strong> Enforce parameterized queries (PreparedStatement) and pass command argument arrays with shell=False.</div>
+            <div class="item-solution"><strong>Prevention:</strong> Enforce parameterized queries (PreparedStatement)
+              and pass command argument arrays with shell=False.</div>
           </div>
 
           <div class="matrix-item">
             <div class="item-title">2. CWE-798: Hardcoded Credentials & API Secrets</div>
             <p>Inlining live API keys, tokens, or passwords directly into client or server source scripts.</p>
-            <div class="item-solution"><strong>Prevention:</strong> Gitleaks / TruffleHog secret scanners in CI/CD; load secrets strictly via environment variables.</div>
+            <div class="item-solution"><strong>Prevention:</strong> Gitleaks / TruffleHog secret scanners in CI/CD; load
+              secrets strictly via environment variables.</div>
           </div>
 
           <div class="matrix-item">
             <div class="item-title">3. CWE-502 & CWE-94: Insecure Deserialization & Exec</div>
             <p>Arbitrary code execution via unsafe deserialization (`pickle.loads`, `yaml.unsafe_load`, `eval()`).</p>
-            <div class="item-solution"><strong>Prevention:</strong> Replace pickle with safe JSON serialization; enforce safe loaders (`yaml.safe_load`).</div>
+            <div class="item-solution"><strong>Prevention:</strong> Replace pickle with safe JSON serialization; enforce
+              safe loaders (`yaml.safe_load`).</div>
           </div>
         </div>
 
@@ -504,23 +509,27 @@
           <div class="matrix-item">
             <div class="item-title">1. Security API Density (SHAP +1.842)</div>
             <p>Ratio of security-sensitive library calls (subprocess, crypto, sockets) to logical lines of code.</p>
-            <div class="item-solution"><strong>Control:</strong> Isolate all security-sensitive operations inside audited gateway wrapper modules.</div>
+            <div class="item-solution"><strong>Control:</strong> Isolate all security-sensitive operations inside
+              audited gateway wrapper modules.</div>
           </div>
 
           <div class="matrix-item">
             <div class="item-title">2. Identifier Entropy & Context Drift (SHAP +1.215)</div>
-            <p>High unique variable counts causing attention window loss, leading LLMs to misapply variable sanitization.</p>
-            <div class="item-solution"><strong>Control:</strong> Decompose monolithic tasks into small, focused sub-functions (< 30 lines) with tight variable scopes.</div>
+            <p>High unique variable counts causing attention window loss, leading LLMs to misapply variable
+              sanitization.</p>
+            <div class="item-solution"><strong>Control:</strong> Decompose monolithic tasks into small, focused
+              sub-functions (< 30 lines) with tight variable scopes.</div>
+            </div>
+
+            <div class="matrix-item">
+              <div class="item-title">3. Synthetic Formatting Compression (SHAP -0.984)</div>
+              <p>Absence of blank lines and comments in AI code, resulting in hyper-dense, uninspected logic.</p>
+              <div class="item-solution"><strong>Control:</strong> Enforce code formatting standards (Black, Prettier)
+                and mandatory docstring templates.</div>
+            </div>
           </div>
 
-          <div class="matrix-item">
-            <div class="item-title">3. Synthetic Formatting Compression (SHAP -0.984)</div>
-            <p>Absence of blank lines and comments in AI code, resulting in hyper-dense, uninspected logic.</p>
-            <div class="item-solution"><strong>Control:</strong> Enforce code formatting standards (Black, Prettier) and mandatory docstring templates.</div>
-          </div>
         </div>
-
-      </div>
 
     </section>
 
