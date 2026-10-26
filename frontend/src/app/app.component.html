@@ -15,13 +15,13 @@
 
       <nav class="nav-tabs">
         <button class="nav-tab" [class.active]="activeTab === 'inspector'" (click)="activeTab = 'inspector'">
-          <span>🔬</span> Live Inspector
+          <span></span> Live Inspector
         </button>
         <button class="nav-tab" [class.active]="activeTab === 'benchmark'" (click)="activeTab = 'benchmark'">
-          <span>📊</span> Research Benchmark
+          <span></span> Research Benchmark
         </button>
         <button class="nav-tab" [class.active]="activeTab === 'matrix'" (click)="activeTab = 'matrix'">
-          <span>🎯</span> Top 3 & Prevention
+          <span></span> Top 3 & Prevention
         </button>
       </nav>
 
@@ -114,7 +114,7 @@
             </div>
 
             <button class="btn btn-primary" (click)="analyzeCode()" [disabled]="isLoading">
-              <span *ngIf="!isLoading">⚡ Inspect Code Reliability</span>
+              <span *ngIf="!isLoading">Inspect Code Reliability</span>
               <span *ngIf="isLoading" class="spinner"></span>
               <span *ngIf="isLoading">Analyzing Features...</span>
             </button>
@@ -162,7 +162,7 @@
           <!-- 2. Top 3 Vulnerabilities Audited (CWE) -->
           <div class="glass-card section-card">
             <div class="card-header-simple">
-              <h4>🛡️ Top 3 Vulnerabilities Screened (CWE)</h4>
+              <h4>Top 3 Vulnerabilities Screened (CWE)</h4>
               <span class="card-meta">Semgrep Security Suite Mapping</span>
             </div>
 
@@ -188,7 +188,7 @@
           <!-- 3. Top 3 Defects (ODC Taxonomy) -->
           <div class="glass-card section-card">
             <div class="card-header-simple">
-              <h4>🐞 Top 3 Defects Detected (ODC Taxonomy)</h4>
+              <h4>Top 3 Defects Detected (ODC Taxonomy)</h4>
               <span class="card-meta">Orthogonal Defect Classification</span>
             </div>
 
@@ -213,7 +213,7 @@
           <!-- 4. Global SHAP Explainability Waterfall -->
           <div class="glass-card section-card">
             <div class="card-header-simple">
-              <h4>🔍 SHAP Feature Explainability (Game Theory)</h4>
+              <h4>SHAP Feature Explainability (Game Theory)</h4>
               <span class="card-meta">TreeExplainer Feature Attribution</span>
             </div>
 
@@ -242,7 +242,7 @@
           <!-- 5. Complexity Metrics Breakdown -->
           <div class="glass-card section-card">
             <div class="card-header-simple">
-              <h4>📐 54-Metric Complexity Footprint</h4>
+              <h4>54-Metric Complexity Footprint</h4>
               <span class="card-meta">AST & Lexical Science</span>
             </div>
 
@@ -277,7 +277,7 @@
           <!-- 6. Actionable Prevention Proposal -->
           <div class="glass-card section-card remediation-card">
             <div class="card-header-simple">
-              <h4>💡 Prevention & Reduction Proposal</h4>
+              <h4>Prevention & Reduction Proposal</h4>
               <span class="badge badge-danger" *ngIf="analysisResult.remediation.hasCriticalIssue">Action
                 Required</span>
               <span class="badge badge-success" *ngIf="!analysisResult.remediation.hasCriticalIssue">Verified
@@ -292,7 +292,7 @@
               </ul>
 
               <div class="prompt-box">
-                <div class="prompt-lbl">🛡️ Defensive AI Prompting Template:</div>
+                <div class="prompt-lbl">Defensive AI Prompting Template:</div>
                 <div class="prompt-code">{{ analysisResult.remediation.promptEngineeringGuidance }}</div>
               </div>
             </div>
