@@ -310,6 +310,17 @@ Calibrating decision boundaries for developer alert fatigue suppression:
 2. **For $0 Budget Academic Researchers:**
    High-impact empirical software engineering research does not require multi-million-dollar compute budgets. By enforcing methodological rigor (grouped splitting, non-parametric statistics, probability calibration, and safety rules), undergraduate and graduate researchers can produce top-tier publication-quality science using free CPU resources.
 
+### Reproducibility, Containerization & CI/CD Deployment
+To ensure full engineering reproducibility across local workstations and clean hosted environments, the framework is packaged as a containerized full-stack application in `https://github.com/mharist/DevOpsLab`:
+
+* **Software Architecture & Technologies:** A decoupled browser-to-API architecture pairs an **Angular 18 + TypeScript** frontend (Node.js 20, port `4200`) with a **Python 3.11 / Flask + Flask-CORS** backend (port `5000`) serving the 54-feature extractor, calibrated XGBoost risk scorer, TreeSHAP attributions, and CWE/ODC audit endpoints over HTTP+JSON (`/api/health`, `/api/samples`, `/api/benchmark`, `/api/analyze`).
+* **Container Configuration:** Dedicated multi-layer Docker recipes (`backend/Dockerfile` on `python:3.11-slim` and `frontend/Dockerfile` on `node:20-alpine`) isolate runtime dependencies, paired with `.dockerignore` files that exclude local virtual environments (`venv/`), `node_modules/`, build caches, and raw datasets from Docker build contexts. Root `compose.yaml` orchestrates both services (`devopslab-backend` on `5000:5000` and `devopslab-frontend` on `4200:4200` with `depends_on: [backend]`).
+* **Continuous Integration Workflows:** Automated GitHub Actions workflows validate every push and pull request to `main`:
+  * `.github/workflows/docker-build.yml`: Runs `docker compose build` on `ubuntu-latest` to verify both container images build cleanly.
+  * `.github/workflows/ci.yml` & `feature-regression.yml`: Run the `pytest` unit suite, verify `F3_OPTIMAL_THRESHOLD` and 54-feature invariants, and validate the Angular production build (`deploy-pages.yml`).
+  * `.github/workflows/security-audit.yml`: Runs Semgrep SAST (`p/python`, `p/owasp-top-ten`) and `pip-audit`.
+* **Verification Scope & Limits:** A passing `docker compose build` workflow demonstrates that both configured container images build reproducibly from source on a clean Linux runner; it is *not*, by itself, proof of ML model accuracy, production readiness, public server hosting, or continuous deployment.
+
 ---
 
 ## XIV. Target Journal Evaluation & Submission Strategy

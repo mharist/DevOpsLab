@@ -49,9 +49,12 @@ c:\Users\muham\Desktop\research\
 ├── .github/workflows/
 │   ├── ci.yml                        # Python 3.11 pytest + Node 20 Angular production build
 │   ├── deploy-pages.yml              # Builds Angular 18 (--base-href /DevOpsLab/) & deploys to GitHub Pages
+│   ├── docker-build.yml              # Builds both backend and frontend Docker images via `docker compose build`
 │   ├── feature-regression.yml        # Enforces F3_OPTIMAL_THRESHOLD == 0.82, 54-feature invariants, & pytest
 │   └── security-audit.yml            # Weekly/push Semgrep SAST (p/python, p/owasp-top-ten) + pip-audit
 ├── backend/
+│   ├── Dockerfile                    # python:3.11-slim container recipe (python -m backend.app)
+│   ├── .dockerignore                 # Excludes venv, __pycache__, *.pyc, .pytest_cache, .git
 │   ├── static/index.html             # Standalone 875-line HTML/CSS/JS dashboard served at GET /
 │   ├── app.py                        # Flask REST API (/, /api/health, /api/benchmark, /api/samples, /api/analyze)
 │   ├── feature_extractor.py          # Canonical 54-feature deterministic extractor (Python AST + Java regex)

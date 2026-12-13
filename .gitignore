@@ -31,3 +31,7 @@ ENV/
 Thumbs.db
 .vscode/
 .idea/
+
+# Environment files
+.env
+.env.*
