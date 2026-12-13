@@ -1,0 +1,12 @@
+# Research Environment Dependencies
+# Compatible with Python 3.10 - 3.15 ($0 Compute Budget)
+
+numpy>=2.0.0
+scipy>=1.14.0
+scikit-learn>=1.5.0
+xgboost>=2.1.0
+shap>=0.45.0
+pandas>=2.2.0
+semgrep>=1.100.0
+flask>=3.0.0
+flask-cors>=4.0.0

@@ -1,0 +1,17 @@
+{
+  "name": "DevOpsLab (Docker + Python + Angular)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    }
+  },
+  "forwardPorts": [5000, 5001, 8080, 4200],
+  "portsAttributes": {
+    "5000": { "label": "Flask v1 (Lab 11 / DevOpsLab)", "onAutoForward": "notify" },
+    "5001": { "label": "Flask v2 (Lab 11 /info)", "onAutoForward": "notify" },
+    "8080": { "label": "NGINX (Lab 11)", "onAutoForward": "notify" },
+    "4200": { "label": "Angular Dev", "onAutoForward": "silent" }
+  }
+}

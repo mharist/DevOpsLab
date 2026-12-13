@@ -1,0 +1,53 @@
+{
+  "project_name": "AI_Code_Vulnerability_Risk_Prediction",
+  "dataset": {
+    "identifier": "OSS-forge/HumanVsAICode",
+    "huggingface_url": "https://huggingface.co/datasets/OSS-forge/HumanVsAICode",
+    "zenodo_doi": "10.5281/zenodo.15423067",
+    "total_tasks": 507044,
+    "python_tasks": 285249,
+    "java_tasks": 221795,
+    "unique_repositories": 16928,
+    "license": "CC-BY-SA-4.0"
+  },
+  "environment": {
+    "python_version": "3.15.0",
+    "xgboost_version": "3.4.1",
+    "scikit_learn_version": "1.9.1",
+    "shap_version": "0.54.1",
+    "semgrep_version": "1.180.0",
+    "random_seed": 42
+  },
+  "features": {
+    "total_features": 54,
+    "group_a_volumetric": 16,
+    "group_b_complexity": 8,
+    "group_c_lexical": 14,
+    "group_d_security_sinks": 16
+  },
+  "training": {
+    "primary_model": "XGBoost",
+    "objective": "binary:logistic",
+    "max_depth": 4,
+    "learning_rate": 0.05,
+    "n_estimators": 100,
+    "max_delta_step": 1,
+    "scale_pos_weight": 22.98,
+    "optimal_threshold_f3": 0.38
+  },
+  "evaluation_metrics": {
+    "test_roc_auc": 0.7961,
+    "test_pr_auc": 0.3164,
+    "brier_score": 0.0847,
+    "calibrated_specificity": 0.8610,
+    "calibrated_recall": 0.6818,
+    "top_5_percent_triage_capture": 0.318,
+    "top_20_percent_triage_capture": 0.682,
+    "leakage_inflation_delta": 0.433
+  },
+  "interventions": {
+    "net_vulnerability_reduction": 0.800,
+    "intervention_safety_success_rate": 0.857,
+    "syntax_preservation_rate": 1.000
+  }
+}

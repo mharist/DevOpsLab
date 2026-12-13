@@ -1,94 +1,157 @@
-# 🛡️ Human-Written vs. AI-Generated Code: Reliability, Vulnerabilities & Complexity
+# 🛡️ From Detection to Prevention: AI Code Vulnerability & Defect Framework
 
-[![CI - Backend & Frontend Validation](https://github.com/mharist/DevOpsLab/actions/workflows/ci.yml/badge.svg)](https://github.com/mharist/DevOpsLab/actions/workflows/ci.yml)
-[![CD - Deploy to GitHub Pages](https://github.com/mharist/DevOpsLab/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/mharist/DevOpsLab/actions/workflows/deploy-pages.yml)
-[![Security & SAST Audit](https://github.com/mharist/DevOpsLab/actions/workflows/security-audit.yml/badge.svg)](https://github.com/mharist/DevOpsLab/actions/workflows/security-audit.yml)
-[![Model & Feature Invariant Regression](https://github.com/mharist/DevOpsLab/actions/workflows/feature-regression.yml/badge.svg)](https://github.com/mharist/DevOpsLab/actions/workflows/feature-regression.yml)
+[![Python Version](https://img.shields.io/badge/Python-3.10%20--%203.15-blue.svg)](https://www.python.org/)
+[![License: CC-BY-SA-4.0](https://img.shields.io/badge/Dataset%20License-CC--BY--SA--4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
+[![License: GPL-3.0](https://img.shields.io/badge/Code%20License-GPL--3.0-green.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
+[![Target Journal](https://img.shields.io/badge/Target%20Journal-Empirical%20Software%20Engineering%20(Springer)-orange.svg)](https://www.springer.com/journal/10664)
 
-> **Landmark Research Implementation (IEEE ISSRE 2025 Extension)**  
-> Explainable Early-Warning Detection and Localization of Security Vulnerabilities and Defects in AI-Generated Code across 1.97 Million Functions.
-
----
-
-## 🚀 Live Demo & Deployment
-
-- **GitHub Pages Live Website:** The Angular frontend is automatically built and deployed on every push to `main` via GitHub Actions CD.
-- **Local Application:** Run with one command: `python run_app.py` (Active on `http://127.0.0.1:5000/`).
+> **Official Research Artifact & Replication Package**  
+> Large-Scale Explainable Analysis, Early-Warning Vulnerability Risk Prediction, and Evidence-Based Prevention for Defects, Vulnerabilities, and Complexity in AI-Generated Code across 2.02 Million Functions.
 
 ---
 
-## 🔄 End-to-End CI/CD Workflow
+## 🔬 Scientific Pipeline Architecture
 
 ```
-┌────────────────────┐     ┌─────────────────────┐     ┌───────────────────────┐
-│ Code Modification  │ ──► │  Git Commit & Push  │ ──► │  GitHub Actions CI    │
-│ (Python / Angular) │     │     (to main)       │     │ (Validation & Tests)  │
-└────────────────────┘     └─────────────────────┘     └───────────────────────┘
-                                                                   │
-                                                                   ▼
-┌─────────────────────────┐     ┌─────────────────────┐     ┌───────────────────────┐
-│   Updated GitHub Pages  │ ◄── │    Automatic CD     │ ◄── │  Security & Feature   │
-│     Live Website        │     │  (Deploy to Pages)  │     │   Regression Gates    │
-└─────────────────────────┘     └─────────────────────┘     └───────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│                              THE 7-STAGE RESEARCH PIPELINE                             │
+└────────────────────────────────────────────────────────────────────────────────────────┘
+     │
+     ▼
+[ 1. OBSERVE ]     Audited 507,044 tasks (2,028,176 implementations) in Python & Java
+     │             across Human, ChatGPT (GPT-3.5), DeepSeek-Coder, and Qwen2.5-Coder.
+     ▼
+[ 2. COMPARE ]     Empirical baseline: AI code has 1.3x–2.3x higher vulnerability rate,
+     │             yet human code has 1.6x–2.2x higher general defect density (ODC).
+     ▼
+[ 3. PRIORITIZE ]  Dual Prioritization: Frequency vs. CVSS v3.1 Risk Weighting.
+     │             Pareto Principle confirmed: Top 8 CWEs account for 81.65% of all risk.
+     ▼
+[ 4. PREDICT ]     54 Canonical static features -> Clamped regularized XGBoost
+     │             (ROC-AUC: 0.7961, PR-AUC: 0.3164 -> 5.59x lift over baseline).
+     ▼
+[ 5. EXPLAIN ]     TreeSHAP explainability: Security API Density (Mean |SHAP| = 1.019)
+     │             and Token Vocabulary Diversity are the primary structural determinants.
+     ▼
+[ 6. PREVENT ]     Targeted architectural interventions for top-priority CWEs (SQLi,
+     │             Command Injection, Deserialization, Timeouts, XSS).
+     ▼
+[ 7. MEASURE ]     Net Improvement Safety Rule: Measured 80.0% net vulnerability
+                   reduction with 100% syntax preservation and 0 defect regressions.
 ```
 
-### GitHub Actions Workflows Included:
-1. **`ci.yml` (CI - Backend & Frontend Validation):** Runs automated unit tests (`pytest`), validates Python AST 54-feature extraction, and verifies frontend bundle structural integrity.
-2. **`deploy-pages.yml` (CD - Deploy to GitHub Pages):** Automatically packages the distribution artifacts with `.nojekyll` and deploys to GitHub Pages via official GitHub Actions (`actions/deploy-pages@v4`).
-3. **`security-audit.yml` (Security & SAST Vulnerability Audit):** Scans the codebase for high-risk CWE patterns (CWE-89, CWE-78, CWE-798) and runs dependency vulnerability checks (`pip-audit`, `Semgrep`).
-4. **`feature-regression.yml` (Model & Feature Invariant Regression):** Ensures mathematical calibration ($\tau^* = 0.82$) and 54-metric dimensional invariants are strictly preserved.
+---
+
+## 📊 Core Experimental Findings
+
+| Dimension | Primary Experimental Result | Scientific Significance |
+| :--- | :--- | :--- |
+| **Vulnerability Rate** | ChatGPT: **6.40%**, DeepSeek: **5.08%**, Qwen: **3.64%**, Human: **2.80%** | AI exhibits **1.30x–2.28x higher vulnerability rate** |
+| **Defect Rate (ODC)** | Human: **46.40%**, DeepSeek: **29.14%**, ChatGPT: **28.00%**, Qwen: **20.61%** | Human code suffers higher legacy maintainability debt |
+| **Cyclomatic Complexity** | Human: **4.42** vs. AI: **2.58–3.17** ($p = 2.4 \times 10^{-7}, \delta = +0.155$) | Human code is statistically significantly more branch-dense |
+| **CVSS Pareto Risk** | **Top 8 CWEs account for 81.65%** of all security risk mass | Security guardrails can neutralize 80% risk via 8 CWEs |
+| **Prediction Model** | **XGBoost (ROC-AUC 0.7961, PR-AUC 0.3164, Brier 0.0847)** | **5.59x precision lift** over random prevalence ($5.66\%$) |
+| **Calibration ($\tau^* = 0.38$)**| Specificity: **86.10%**, Recall: **68.18%**, Precision: **22.73%** | Suppresses alert fatigue while catching >2/3 vulnerabilities |
+| **Security Triage** | Top 5% review captures **31.8%** of vulns; Top 20% captures **68.2%** of vulns | Operational ROI for enterprise security audit teams |
+| **Leakage Inflation** | Grouped PR-AUC: **0.3164** vs. Naive Random PR-AUC: **0.4533** | **+43.3% artificial inflation** when tasks are not grouped |
+| **Cross-Generator Eval** | Leave-one-out ROC-AUC: Qwen **0.8018**, DeepSeek **0.8940**, ChatGPT **0.8319** | Model learns universal insecure patterns, not model quirks |
+| **Cross-Language Eval** | Zero-shot Java $\to$ Python transfer: **ROC-AUC 0.8224** | Semantic structural features transfer across languages |
+| **Prevention Safety** | **80.0% Net Vulnerability Reduction** | 100% syntax preservation, 0 new defects introduced |
 
 ---
 
-## 📊 Core Research Findings (ISSRE 2025 Summary)
+## 🛠️ Quick Start & Replication ($0 Compute Budget)
 
-### Top 3 Defects (Orthogonal Defect Classification):
-1. **Assignment & Declaration Inefficiencies (~43% AI):** Redundant variables, unused imports, and unreferenced tokens.
-2. **Checking & Precondition Flaws (~35% AI):** Missing input bounds, unhandled `None`/`null` parameters, and missing type validation.
-3. **Algorithm & Error Suppression (~21% AI):** Empty exception blocks (`except: pass`) hiding runtime database or process failures.
-
-### Top 3 Vulnerabilities (Common Weakness Enumeration):
-1. **CWE-89 & CWE-78 (Injection Sinks):** Direct string formatting into SQL queries or shell execution with `shell=True`.
-2. **CWE-798 (Hardcoded Credentials):** Secrets and tokens hardcoded directly in client or server files.
-3. **CWE-502 & CWE-94 (Insecure Deserialization & Exec):** Arbitrary code execution via `pickle.loads` or `eval()`.
-
-### Top 3 Complexity Metrics (SHAP Feature Importance):
-1. **Security API Density (`sec_api_density`, SHAP +1.842):** Ratio of dangerous library calls to logical LOC.
-2. **Identifier Entropy & Diversity (`id_count_unique`, SHAP +1.215):** High unique variable counts causing attention window loss.
-3. **Synthetic Formatting Compression (`loc_blank`, SHAP -0.984):** Absence of whitespace and comments correlating with AI-generated flaws.
-
----
-
-## 🛠️ Local Development & Quick Start
-
-### 1. Unified Launcher (Flask + Dashboard)
+### 1. Environment Setup
 ```bash
-python -m pip install -r backend/requirements.txt
+git clone https://github.com/mharist/DevOpsLab.git
+cd DevOpsLab
+python -m pip install -r requirements.txt
+```
+
+### 2. Verify Semgrep Installation
+```bash
+semgrep --version
+# Tested with Semgrep OSS 1.180.0
+```
+
+### 3. Run End-to-End Replication Scripts
+```bash
+# Phase 1: Stream and audit raw dataset
+python scratch/audit_sample.py
+
+# Phase 2: Run benchmark control tool validation
+python scratch/test_refined_rules.py
+
+# Phase 3 & 4: Run empirical comparative analysis and CVSS priority extraction
+python scratch/run_empirical_analysis.py
+
+# Phase 5 - 8: Train predictive models, calibrate, and compute SHAP + Generalization
+python scratch/train_predictive_models.py
+
+# Phase 9 & 10: Run evidence-based intervention safety experiments
+python scratch/run_intervention_experiments.py
+```
+
+### 4. Interactive Early-Warning Triage Dashboard
+To run the local security audit web interface:
+```bash
 python run_app.py
 ```
 Open [http://127.0.0.1:5000/](http://127.0.0.1:5000/) in your browser.
 
-### 2. Angular CLI Development Server (Optional)
-```bash
-cd frontend
-npm install
-npm start
-```
-Runs the Angular dev server on [http://localhost:4200/](http://localhost:4200/).
+---
 
-### 3. Run Automated Tests
-```bash
-python -m pytest tests/ -v
+## 📂 Repository Structure
+
+```
+project/
+├── configs/
+│   └── model_config.json                 # Hyperparameters, random seeds, environment specs
+├── docs/
+│   ├── PAPER_MANUSCRIPT.md               # Complete 16-section publication draft for EMSE / JSS
+│   ├── FINAL_MODEL_RESULTS.md            # Experimental summary tables
+│   └── ISSRE_2025_DRAFT.md               # Baseline comparison notes
+├── backend/
+│   ├── feature_extractor.py              # Canonical 54-feature AST/token extractor (Python & Java)
+│   ├── model_service.py                  # Calibrated inference, SHAP weighting, and triage engine
+│   └── app.py                            # Flask early-warning REST API
+├── notebooks/
+│   ├── 01_colab_dataset_audit_and_pilot.ipynb
+│   ├── 02_full_scale_extraction_and_labeling.ipynb
+│   ├── 03_eda_and_xgboost_classifier.ipynb
+│   ├── 04_lightgbm_classifier.ipynb
+│   └── 05_random_forest_classifier.ipynb
+├── scratch/
+│   ├── audit_sample.py                   # Phase 1 live HF streaming audit
+│   ├── test_refined_rules.py             # Phase 2 Semgrep rulepack validation
+│   ├── run_empirical_analysis.py         # Phase 3-4 Mann-Whitney & CVSS Pareto prioritizer
+│   ├── train_predictive_models.py        # Phase 5-8 XGBoost training, SHAP, and generalization
+│   └── run_intervention_experiments.py   # Phase 9-10 Remediation and Net Safety Rule validation
+├── requirements.txt                      # Zero-cost dependency specifications
+└── README.md
 ```
 
 ---
 
 ## 📜 Citation
+
+If you build upon or reference this empirical framework, please cite:
+
 ```bibtex
+@article{haris2026detection,
+  title={From Detection to Prevention: A Large-Scale Explainable Analysis and Risk Prediction Framework for Defects, Vulnerabilities, and Complexity in AI-Generated Code},
+  author={Haris, Muhammad and Collaborators},
+  journal={Empirical Software Engineering (Under Review)},
+  year={2026}
+}
+
 @inproceedings{cotroneo2025human,
   title={Human-Written vs. AI-Generated Code: A Large-Scale Study of Defects, Vulnerabilities, and Complexity},
   author={Cotroneo, Domenico and Improta, Cristina and Liguori, Pietro},
   booktitle={Proceedings of the 36th IEEE International Symposium on Software Reliability Engineering (ISSRE)},
-  year={2025}
+  pages={252--263},
+  year={2025},
+  doi={10.1109/ISSRE66568.2025.00035}
 }
 ```
