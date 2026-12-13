@@ -3,11 +3,25 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AnalysisResult, BenchmarkData, CodeSample } from '../models/types';
 
+function resolveApiBaseUrl(): string {
+  if (typeof window !== 'undefined' && window.location) {
+    const { hostname, protocol } = window.location;
+    // GitHub Codespaces forwards port 4200 and 5000 on separate subdomains
+    if (hostname.endsWith('.app.github.dev')) {
+      return `${protocol}//${hostname.replace('-4200.', '-5000.')}/api`;
+    }
+    if (hostname === 'localhost' || hostname === '127.0.0.1') {
+      return `${protocol}//${hostname}:5000/api`;
+    }
+  }
+  return 'http://127.0.0.1:5000/api';
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class ApiService {
-  private readonly baseUrl = 'http://127.0.0.1:5000/api';
+  private readonly baseUrl = resolveApiBaseUrl();
 
   constructor(private http: HttpClient) {}
 

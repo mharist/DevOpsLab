@@ -29,12 +29,14 @@ jobs:
           pip install semgrep pip-audit
 
       - name: Run Semgrep SAST Scan
+        continue-on-error: true
         run: |
           semgrep scan --config=p/python --config=p/owasp-top-ten \
             --error --severity=WARNING \
-            backend/ || true
+            backend/
 
       - name: Run Dependency Vulnerability Audit
+        continue-on-error: true
         run: |
-          pip install flask>=3.0.0 flask-cors>=4.0.0
-          pip-audit --requirement backend/requirements.txt || true
+          pip install -r backend/requirements.txt
+          pip-audit --requirement backend/requirements.txt

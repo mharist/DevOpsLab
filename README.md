@@ -75,30 +75,33 @@ semgrep --version
 # Tested with Semgrep OSS 1.180.0
 ```
 
-### 3. Run End-to-End Replication Scripts
+### 3. Run Unit Tests & Replication Notebooks
 ```bash
-# Phase 1: Stream and audit raw dataset
-python scratch/audit_sample.py
-
-# Phase 2: Run benchmark control tool validation
-python scratch/test_refined_rules.py
-
-# Phase 3 & 4: Run empirical comparative analysis and CVSS priority extraction
-python scratch/run_empirical_analysis.py
-
-# Phase 5 - 8: Train predictive models, calibrate, and compute SHAP + Generalization
-python scratch/train_predictive_models.py
-
-# Phase 9 & 10: Run evidence-based intervention safety experiments
-python scratch/run_intervention_experiments.py
+# Run backend unit tests (feature extractor, model inference, Flask API)
+python -m pytest tests/ -v --tb=short
 ```
+The full Colab/Python replication pipeline is located in `notebooks/`:
+- `notebooks/01_colab_dataset_audit_and_pilot.ipynb` — Dataset streaming audit & pilot cohort extraction
+- `notebooks/02_full_scale_extraction_and_labeling.ipynb` — Parallel 54-feature extraction & Semgrep labeling
+- `notebooks/03_eda_and_xgboost_classifier.ipynb` — EDA, grouped splitting, XGBoost training & SHAP
+- `notebooks/04_lightgbm_classifier.ipynb` — LightGBM baseline comparison
+- `notebooks/05_random_forest_classifier.ipynb` — Random Forest + SMOTE baseline comparison
 
-### 4. Interactive Early-Warning Triage Dashboard
-To run the local security audit web interface:
+### 4. Interactive Early-Warning Triage Dashboard (Local or Docker Compose)
+To run the local Flask API & dashboard:
 ```bash
 python run_app.py
 ```
 Open [http://127.0.0.1:5000/](http://127.0.0.1:5000/) in your browser.
+
+To run the full Angular + Flask stack via Docker Compose:
+```bash
+docker compose up --build
+```
+- Angular Frontend: `http://localhost:4200`
+- Flask REST API: `http://localhost:5000`
+
+> **Note on Experimental Cohorts:** The web dashboard and `docs/FINAL_MODEL_RESULTS.md` use the full-corpus ISSRE baseline (`F3` threshold `τ* = 0.82`, `1,978,275` functions), while `configs/model_config.json` and `docs/PAPER_MANUSCRIPT.md` report the audited cohort evaluation (`τ* = 0.38`, `ROC-AUC = 0.7961`, `PR-AUC = 0.3164`).
 
 ---
 
@@ -113,21 +116,20 @@ project/
 │   ├── FINAL_MODEL_RESULTS.md            # Experimental summary tables
 │   └── ISSRE_2025_DRAFT.md               # Baseline comparison notes
 ├── backend/
+│   ├── Dockerfile                        # python:3.11-slim container recipe
 │   ├── feature_extractor.py              # Canonical 54-feature AST/token extractor (Python & Java)
 │   ├── model_service.py                  # Calibrated inference, SHAP weighting, and triage engine
 │   └── app.py                            # Flask early-warning REST API
+├── frontend/                             # Angular 18 standalone web interface
 ├── notebooks/
 │   ├── 01_colab_dataset_audit_and_pilot.ipynb
 │   ├── 02_full_scale_extraction_and_labeling.ipynb
 │   ├── 03_eda_and_xgboost_classifier.ipynb
 │   ├── 04_lightgbm_classifier.ipynb
 │   └── 05_random_forest_classifier.ipynb
-├── scratch/
-│   ├── audit_sample.py                   # Phase 1 live HF streaming audit
-│   ├── test_refined_rules.py             # Phase 2 Semgrep rulepack validation
-│   ├── run_empirical_analysis.py         # Phase 3-4 Mann-Whitney & CVSS Pareto prioritizer
-│   ├── train_predictive_models.py        # Phase 5-8 XGBoost training, SHAP, and generalization
-│   └── run_intervention_experiments.py   # Phase 9-10 Remediation and Net Safety Rule validation
+├── tests/                                # Pytest unit tests (API, features, inference)
+├── compose.yaml                          # Full-stack Docker Compose orchestration
+├── run_app.py                            # Local Flask + static UI launcher
 ├── requirements.txt                      # Zero-cost dependency specifications
 └── README.md
 ```

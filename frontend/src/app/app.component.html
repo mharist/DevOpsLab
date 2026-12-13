@@ -6,7 +6,7 @@
   <header class="app-header">
     <div class="header-content">
       <div class="brand">
-        <div class="brand-icon">🛡️</div>
+        <div class="brand-icon">CR</div>
         <div>
           <div class="brand-title">Code Reliability Inspector</div>
           <div class="brand-subtitle">Human-Written vs. AI-Generated Code Analysis (ISSRE 2025)</div>
@@ -15,13 +15,13 @@
 
       <nav class="nav-tabs">
         <button class="nav-tab" [class.active]="activeTab === 'inspector'" (click)="activeTab = 'inspector'">
-          <span></span> Live Inspector
+          Live Inspector
         </button>
         <button class="nav-tab" [class.active]="activeTab === 'benchmark'" (click)="activeTab = 'benchmark'">
-          <span></span> Research Benchmark
+          Research Benchmark
         </button>
         <button class="nav-tab" [class.active]="activeTab === 'matrix'" (click)="activeTab = 'matrix'">
-          <span></span> Top 3 & Prevention
+          Top 3 &amp; Prevention
         </button>
       </nav>
 
@@ -41,7 +41,7 @@
     <section *ngIf="activeTab === 'inspector'" class="tab-content animate-fade-in">
 
       <!-- Top Banner Summary -->
-      <div class="hero-strip glass-card">
+      <div class="hero-strip panel">
         <div class="hero-text">
           <h2>Predictive Early-Warning Detection System</h2>
           <p>
@@ -70,7 +70,7 @@
       <div class="inspector-grid">
 
         <!-- LEFT: Code Editor Pane -->
-        <div class="glass-card editor-card">
+        <div class="panel editor-card">
           <div class="card-header">
             <div class="header-title-group">
               <h3>Source Code Input</h3>
@@ -121,7 +121,7 @@
           </div>
 
           <div *ngIf="errorMessage" class="error-banner">
-            ⚠️ {{ errorMessage }}
+            Error: {{ errorMessage }}
           </div>
         </div>
 
@@ -129,7 +129,7 @@
         <div class="results-pane" *ngIf="analysisResult">
 
           <!-- 1. Risk Score & Verdict Card -->
-          <div class="glass-card verdict-card" [ngClass]="'border-' + analysisResult.verdictColor">
+          <div class="panel verdict-card" [ngClass]="'border-' + analysisResult.verdictColor">
             <div class="verdict-header">
               <div>
                 <span class="badge" [ngClass]="'badge-' + analysisResult.verdictColor">
@@ -160,7 +160,7 @@
           </div>
 
           <!-- 2. Top 3 Vulnerabilities Audited (CWE) -->
-          <div class="glass-card section-card">
+          <div class="panel section-card">
             <div class="card-header-simple">
               <h4>Top 3 Vulnerabilities Screened (CWE)</h4>
               <span class="card-meta">Semgrep Security Suite Mapping</span>
@@ -186,7 +186,7 @@
           </div>
 
           <!-- 3. Top 3 Defects (ODC Taxonomy) -->
-          <div class="glass-card section-card">
+          <div class="panel section-card">
             <div class="card-header-simple">
               <h4>Top 3 Defects Detected (ODC Taxonomy)</h4>
               <span class="card-meta">Orthogonal Defect Classification</span>
@@ -211,7 +211,7 @@
           </div>
 
           <!-- 4. Global SHAP Explainability Waterfall -->
-          <div class="glass-card section-card">
+          <div class="panel section-card">
             <div class="card-header-simple">
               <h4>SHAP Feature Explainability (Game Theory)</h4>
               <span class="card-meta">TreeExplainer Feature Attribution</span>
@@ -240,7 +240,7 @@
           </div>
 
           <!-- 5. Complexity Metrics Breakdown -->
-          <div class="glass-card section-card">
+          <div class="panel section-card">
             <div class="card-header-simple">
               <h4>54-Metric Complexity Footprint</h4>
               <span class="card-meta">AST & Lexical Science</span>
@@ -275,7 +275,7 @@
           </div>
 
           <!-- 6. Actionable Prevention Proposal -->
-          <div class="glass-card section-card remediation-card">
+          <div class="panel section-card remediation-card">
             <div class="card-header-simple">
               <h4>Prevention & Reduction Proposal</h4>
               <span class="badge badge-danger" *ngIf="analysisResult.remediation.hasCriticalIssue">Action
@@ -306,7 +306,7 @@
     <!-- TAB 2: RESEARCH BENCHMARK -->
     <section *ngIf="activeTab === 'benchmark'" class="tab-content animate-fade-in">
 
-      <div class="benchmark-hero glass-card">
+      <div class="benchmark-hero panel">
         <h2>ISSRE 2025 Empirical Benchmark (1,978,275 Functions)</h2>
         <p>
           Comparative evaluation between Human Open-Source code and 3 Premier Large Language Models
@@ -316,7 +316,7 @@
 
       <!-- Generator Comparison Cards -->
       <div class="generator-grid" *ngIf="benchmarkData">
-        <div class="generator-card glass-card" *ngFor="let gen of benchmarkData.generators">
+        <div class="generator-card panel" *ngFor="let gen of benchmarkData.generators">
           <div class="gen-header">
             <h3>{{ gen }}</h3>
             <span class="badge" [class.badge-human]="gen.includes('Human')" [class.badge-ai]="!gen.includes('Human')">
@@ -348,7 +348,7 @@
       </div>
 
       <!-- ODC Defect Percentage Priority Comparison -->
-      <div class="glass-card section-card mt-4" *ngIf="benchmarkData">
+      <div class="panel section-card mt-4" *ngIf="benchmarkData">
         <div class="card-header-simple">
           <h3>Defect Distribution: Human Code vs. AI Code (%)</h3>
           <span class="card-meta">Orthogonal Defect Classification (ODC)</span>
@@ -398,7 +398,7 @@
       </div>
 
       <!-- Top CWE Vulnerabilities Table -->
-      <div class="glass-card section-card mt-4" *ngIf="benchmarkData">
+      <div class="panel section-card mt-4" *ngIf="benchmarkData">
         <div class="card-header-simple">
           <h3>Top Vulnerabilities Screened Across Corpus</h3>
           <span class="card-meta">Common Weakness Enumeration</span>
@@ -433,7 +433,7 @@
     <!-- TAB 3: TOP 3 MATRIX & PREVENTION PROPOSALS -->
     <section *ngIf="activeTab === 'matrix'" class="tab-content animate-fade-in">
 
-      <div class="matrix-hero glass-card">
+      <div class="matrix-hero panel">
         <h2>Executive Answers & Actionable Prevention Proposal</h2>
         <p>Detailed matrix covering the Top 3 Defects, Vulnerabilities, and Complexity dimensions along with engineering
           reductions.</p>
@@ -442,7 +442,7 @@
       <div class="matrix-sections-grid">
 
         <!-- CARD 1: TOP 3 DEFECTS -->
-        <div class="glass-card matrix-card">
+        <div class="panel matrix-card">
           <div class="matrix-header">
             <span class="matrix-badge bg-amber">Dimension 1</span>
             <h3>Top 3 Defects (ODC Taxonomy)</h3>
@@ -471,7 +471,7 @@
         </div>
 
         <!-- CARD 2: TOP 3 VULNERABILITIES -->
-        <div class="glass-card matrix-card">
+        <div class="panel matrix-card">
           <div class="matrix-header">
             <span class="matrix-badge bg-rose">Dimension 2</span>
             <h3>Top 3 Vulnerabilities (CWE Taxonomy)</h3>
@@ -500,7 +500,7 @@
         </div>
 
         <!-- CARD 3: TOP 3 COMPLEXITY DIMENSIONS -->
-        <div class="glass-card matrix-card">
+        <div class="panel matrix-card">
           <div class="matrix-header">
             <span class="matrix-badge bg-indigo">Dimension 3</span>
             <h3>Top 3 Complexity & Structural Factors</h3>
@@ -541,7 +541,7 @@
   <footer class="app-footer">
     <div class="footer-content">
       <span>Based on IEEE ISSRE 2025 Research Replication Package</span>
-      <span>Leaf-Clamped XGBoost Architecture • F3 Threshold: 0.82 • 54 Canonical Features</span>
+      <span>Leaf-Clamped XGBoost Architecture | F3 Threshold: 0.82 | 54 Canonical Features</span>
     </div>
   </footer>
 

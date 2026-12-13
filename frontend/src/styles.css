@@ -1,76 +1,70 @@
 /* ==========================================================================
-   HUMANIZED DESIGN SYSTEM & CSS VARIABLES
+   DESIGN SYSTEM & CSS VARIABLES
    ISSRE 2025: Human-Written vs. AI-Generated Code Reliability Inspector
-   Typography: Plus Jakarta Sans & JetBrains Mono
+   Classic Light Engineering Workbench Theme
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
   /* Typography */
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Surfaces & Canvas (Warm Slate / Deep Obsidian) */
-  --bg-canvas: #080c14;
-  --bg-surface: #0f1624;
-  --bg-surface-elevated: #162032;
-  --bg-card: rgba(15, 22, 36, 0.85);
-  --bg-card-hover: rgba(22, 32, 50, 0.95);
-  --bg-code: #0b101b;
+  /* Surfaces & Canvas (Crisp Paper-White & Neutral Slate) */
+  --bg-canvas: #f6f8fa;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f3f4f6;
+  --bg-surface-elevated: #eef2f6;
+  --bg-card: #ffffff;
+  --bg-code: #1b1f23;
 
-  /* Subtle Borders */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-medium: rgba(255, 255, 255, 0.14);
-  --border-focus: rgba(99, 102, 241, 0.5);
+  /* Borders */
+  --border-subtle: #d0d7de;
+  --border-medium: #afb8c1;
+  --border-focus: #0969da;
 
-  /* Curated Semantic Accents (Nothing Random) */
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --primary-glow: rgba(99, 102, 241, 0.25);
-  --primary-light: #818cf8;
+  /* Primary & Semantic Accents */
+  --primary: #0969da;
+  --primary-hover: #0550ae;
+  --primary-soft: #ddf4ff;
 
-  --danger: #f43f5e;
-  --danger-bg: rgba(244, 63, 94, 0.12);
-  --danger-border: rgba(244, 63, 94, 0.35);
+  --danger: #cf222e;
+  --danger-bg: #ffebe9;
+  --danger-border: #ff8182;
 
-  --warning: #f59e0b;
-  --warning-bg: rgba(245, 158, 11, 0.12);
-  --warning-border: rgba(245, 158, 11, 0.35);
+  --warning: #9a6700;
+  --warning-bg: #fff8c5;
+  --warning-border: #d4a72c;
 
-  --success: #10b981;
-  --success-bg: rgba(16, 185, 129, 0.12);
-  --success-border: rgba(16, 185, 129, 0.35);
+  --success: #1a7f37;
+  --success-bg: #dafbe1;
+  --success-border: #4ac26b;
 
-  --human-sky: #0ea5e9;
-  --human-bg: rgba(14, 165, 233, 0.12);
+  --human-color: #0550ae;
+  --human-bg: #ddf4ff;
+  --human-border: #54aeff;
 
-  --ai-purple: #a855f7;
-  --ai-bg: rgba(168, 85, 247, 0.12);
+  --ai-color: #334155;
+  --ai-bg: #e2e8f0;
+  --ai-border: #94a3b8;
 
   /* Text Colors */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --text-code: #e2e8f0;
+  --text-primary: #1f2328;
+  --text-secondary: #57606a;
+  --text-muted: #6e7781;
+  --text-code: #e6edf3;
 
   /* Shadows & Radius */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 35px -5px rgba(99, 102, 241, 0.18);
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(31, 35, 40, 0.04);
+  --shadow-card: 0 1px 3px rgba(31, 35, 40, 0.06);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
   --radius-full: 9999px;
 
-  /* Micro-animation transitions */
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 120ms ease;
 }
-
-/* ==========================================================================
-   RESET & GLOBAL BASE STYLES
-   ========================================================================== */
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -84,24 +78,10 @@ html, body {
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-}
-
-/* Background Atmosphere Glow */
-body::before {
-  content: '';
-  position: fixed;
-  top: -200px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 900px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(8, 12, 20, 0) 70%);
-  pointer-events: none;
-  z-index: 0;
 }
 
 /* Custom Scrollbars */
@@ -110,22 +90,21 @@ body::before {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-canvas);
+  background: var(--bg-surface-muted);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: var(--radius-full);
+  background: #c1c8d1;
+  border-radius: var(--radius-sm);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #9ca3af;
 }
 
-/* Base Typography */
 h1, h2, h3, h4, h5 {
   color: var(--text-primary);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
 }
 
 p {
@@ -137,58 +116,51 @@ code, pre {
   font-size: 13px;
 }
 
-/* Card Container Utility */
-.glass-card {
+/* Flat Engineering Panel */
+.panel {
   background: var(--bg-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
-  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
 }
 
-.glass-card:hover {
-  border-color: var(--border-medium);
-}
-
-/* Button & Pill Utilities */
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 20px;
+  padding: 8px 16px;
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   border-radius: var(--radius-md);
-  border: none;
+  border: 1px solid transparent;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
   text-decoration: none;
 }
 
 .btn-primary {
   background: var(--primary);
   color: #ffffff;
-  box-shadow: 0 4px 14px 0 var(--primary-glow);
+  border-color: rgba(27, 31, 36, 0.15);
 }
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background: var(--primary-hover);
-  transform: translateY(-1px);
 }
-.btn-primary:active {
-  transform: translateY(0);
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .btn-secondary {
-  background: var(--bg-surface-elevated);
+  background: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
 }
 .btn-secondary:hover {
-  background: #1f2d47;
+  background: var(--bg-surface-muted);
   border-color: var(--border-medium);
 }
 
@@ -196,10 +168,10 @@ code, pre {
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  font-size: 11.5px;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -222,21 +194,20 @@ code, pre {
 }
 .badge-human {
   background: var(--human-bg);
-  color: var(--human-sky);
-  border: 1px solid rgba(14, 165, 233, 0.3);
+  color: var(--human-color);
+  border: 1px solid var(--human-border);
 }
 .badge-ai {
   background: var(--ai-bg);
-  color: var(--ai-purple);
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  color: var(--ai-color);
+  border: 1px solid var(--ai-border);
 }
 
-/* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .animate-fade-in {
-  animation: fadeIn 350ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 180ms ease-out forwards;
 }

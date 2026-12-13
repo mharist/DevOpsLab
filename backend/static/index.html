@@ -7,49 +7,49 @@
   <meta name="description" content="Explainable Early-Warning Detection of Security Vulnerabilities and Defects in AI-Generated Code (1.97M Functions)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230969da'/><text x='16' y='21' font-family='sans-serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'>CR</text></svg>">
   <style>
-    /* Inlined Humanized Design System CSS */
+    /* Clean Light Engineering Workbench Theme */
     :root {
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
-      --bg-canvas: #080c14;
-      --bg-surface: #0f1624;
-      --bg-surface-elevated: #162032;
-      --bg-card: rgba(15, 22, 36, 0.85);
-      --bg-card-hover: rgba(22, 32, 50, 0.95);
-      --bg-code: #0b101b;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-medium: rgba(255, 255, 255, 0.14);
-      --primary: #6366f1;
-      --primary-hover: #4f46e5;
-      --primary-glow: rgba(99, 102, 241, 0.25);
-      --primary-light: #818cf8;
-      --danger: #f43f5e;
-      --danger-bg: rgba(244, 63, 94, 0.12);
-      --danger-border: rgba(244, 63, 94, 0.35);
-      --warning: #f59e0b;
-      --warning-bg: rgba(245, 158, 11, 0.12);
-      --warning-border: rgba(245, 158, 11, 0.35);
-      --success: #10b981;
-      --success-bg: rgba(16, 185, 129, 0.12);
-      --success-border: rgba(16, 185, 129, 0.35);
-      --human-sky: #0ea5e9;
-      --human-bg: rgba(14, 165, 233, 0.12);
-      --ai-purple: #a855f7;
-      --ai-bg: rgba(168, 85, 247, 0.12);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --text-code: #e2e8f0;
-      --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 16px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --bg-canvas: #f6f8fa;
+      --bg-surface: #ffffff;
+      --bg-surface-elevated: #eef2f6;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f3f4f6;
+      --bg-code: #1b1f23;
+      --border-subtle: #d0d7de;
+      --border-medium: #afb8c1;
+      --primary: #0969da;
+      --primary-hover: #0550ae;
+      --primary-glow: rgba(9, 105, 218, 0.12);
+      --primary-light: #0969da;
+      --danger: #cf222e;
+      --danger-bg: #ffebe9;
+      --danger-border: #ff8182;
+      --warning: #9a6700;
+      --warning-bg: #fff8c5;
+      --warning-border: #d4a72c;
+      --success: #1a7f37;
+      --success-bg: #dafbe1;
+      --success-border: #4ac26b;
+      --human-sky: #0550ae;
+      --human-bg: #ddf4ff;
+      --ai-purple: #334155;
+      --ai-bg: #e2e8f0;
+      --text-primary: #1f2328;
+      --text-secondary: #57606a;
+      --text-muted: #6e7781;
+      --text-code: #e6edf3;
+      --shadow-card: 0 1px 3px rgba(31, 35, 40, 0.06);
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
       --radius-full: 9999px;
-      --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-      --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-fast: 120ms ease;
+      --transition-normal: 180ms ease;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -63,28 +63,16 @@
       overflow-x: hidden;
     }
     body::before {
-      content: '';
-      position: fixed;
-      top: -200px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 900px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(8, 12, 20, 0) 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
+    body::before { display: none; }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: var(--bg-canvas); }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: var(--radius-full); }
-    ::-webkit-scrollbar-thumb:hover { background: #334155; }
-    h1, h2, h3, h4, h5 { color: var(--text-primary); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+    ::-webkit-scrollbar-track { background: #f3f4f6; }
+    ::-webkit-scrollbar-thumb { background: #c1c8d1; border-radius: var(--radius-sm); }
+    ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+    h1, h2, h3, h4, h5 { color: var(--text-primary); font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
     p { color: var(--text-secondary); }
     code, pre { font-family: var(--font-mono); font-size: 13px; }
     .glass-card {
       background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
@@ -116,11 +104,9 @@
     .app-layout { display: flex; flex-direction: column; min-height: 100vh; }
     .app-header {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(8, 12, 20, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 24px;
+      padding: 10px 24px;
     }
     .header-content {
       max-width: 1360px; margin: 0 auto; display: flex; align-items: center;
@@ -146,7 +132,7 @@
     }
     .nav-tab:hover { color: var(--text-primary); }
     .nav-tab.active {
-      background: var(--primary); color: #ffffff; box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+      background: var(--primary); color: #ffffff;
     }
     .status-indicator {
       display: flex; align-items: center; gap: 8px; padding: 6px 12px;
@@ -312,7 +298,7 @@
     .matrix-badge { display: inline-block; padding: 2px 8px; border-radius: var(--radius-full); font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
     .bg-amber { background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning-border); }
     .bg-rose { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
-    .bg-indigo { background: rgba(99, 102, 241, 0.15); color: var(--primary-light); border: 1px solid rgba(99, 102, 241, 0.3); }
+    .bg-indigo { background: #ddf4ff; color: #0969da; border: 1px solid #54aeff; }
     .matrix-item { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px dashed var(--border-subtle); }
     .matrix-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
     .item-title { font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
@@ -328,7 +314,7 @@
     <header class="app-header">
       <div class="header-content">
         <div class="brand">
-          <div class="brand-icon">🛡️</div>
+          <div class="brand-icon" style="background:#0969da;color:#fff;font-size:13px;font-weight:700;">CR</div>
           <div>
             <div class="brand-title">Code Reliability Inspector</div>
             <div class="brand-subtitle">Human-Written vs. AI-Generated Code Analysis (ISSRE 2025)</div>
@@ -337,13 +323,13 @@
 
         <nav class="nav-tabs">
           <button class="nav-tab active" id="tabBtnInspector" onclick="switchTab('inspector')">
-            <span>🔬</span> Live Inspector
+            Live Inspector
           </button>
           <button class="nav-tab" id="tabBtnBenchmark" onclick="switchTab('benchmark')">
-            <span>📊</span> Research Benchmark
+            Research Benchmark
           </button>
           <button class="nav-tab" id="tabBtnMatrix" onclick="switchTab('matrix')">
-            <span>🎯</span> Top 3 & Prevention
+            Top 3 &amp; Prevention
           </button>
         </nav>
 
@@ -406,7 +392,7 @@
                 <span>Language: <strong id="langDisplay">PYTHON</strong></span>
               </div>
               <button class="btn btn-primary" id="btnAnalyze" onclick="runAnalysis()">
-                <span id="btnText">⚡ Inspect Code Reliability</span>
+                <span id="btnText">Inspect Code Reliability</span>
               </button>
             </div>
           </div>
@@ -440,7 +426,7 @@
             <!-- Vulnerabilities Card -->
             <div class="glass-card section-card">
               <div class="card-header-simple">
-                <h4>🛡️ Top 3 Vulnerabilities Screened (CWE)</h4>
+                <h4>Top 3 Vulnerabilities Screened (CWE)</h4>
                 <span class="card-meta">Semgrep Security Suite Mapping</span>
               </div>
               <div class="vulnerabilities-list" id="vulnList"></div>
@@ -449,7 +435,7 @@
             <!-- Defects Card -->
             <div class="glass-card section-card">
               <div class="card-header-simple">
-                <h4>🐞 Top 3 Defects Detected (ODC Taxonomy)</h4>
+                <h4>Top 3 Defects Detected (ODC Taxonomy)</h4>
                 <span class="card-meta">Orthogonal Defect Classification</span>
               </div>
               <div class="defects-grid" id="defectList"></div>
@@ -458,7 +444,7 @@
             <!-- SHAP Explainability -->
             <div class="glass-card section-card">
               <div class="card-header-simple">
-                <h4>🔍 SHAP Feature Explainability (Game Theory)</h4>
+                <h4>SHAP Feature Explainability (Game Theory)</h4>
                 <span class="card-meta">TreeExplainer Feature Attribution</span>
               </div>
               <div class="shap-list" id="shapList"></div>
@@ -467,7 +453,7 @@
             <!-- Complexity Metrics -->
             <div class="glass-card section-card">
               <div class="card-header-simple">
-                <h4>📐 54-Metric Complexity Footprint</h4>
+                <h4>54-Metric Complexity Footprint</h4>
                 <span class="card-meta">AST & Lexical Science</span>
               </div>
               <div class="metrics-grid" id="metricsGrid"></div>
@@ -476,13 +462,13 @@
             <!-- Prevention Proposal -->
             <div class="glass-card section-card">
               <div class="card-header-simple">
-                <h4>💡 Prevention & Reduction Proposal</h4>
+                <h4>Prevention &amp; Reduction Proposal</h4>
                 <span class="badge badge-danger" id="remedBadge">Action Required</span>
               </div>
               <div class="remediation-body">
                 <ul class="action-items" id="remedActions"></ul>
                 <div class="prompt-box">
-                  <div class="prompt-lbl">🛡️ Defensive AI Prompting Template:</div>
+                  <div class="prompt-lbl">Defensive AI Prompting Template:</div>
                   <div class="prompt-code" id="promptText"></div>
                 </div>
               </div>
@@ -716,7 +702,7 @@
         console.error('Analysis error', err);
       } finally {
         btn.disabled = false;
-        btnText.textContent = '⚡ Inspect Code Reliability';
+        btnText.textContent = 'Inspect Code Reliability';
       }
     }
 
