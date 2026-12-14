@@ -102,3 +102,19 @@ export interface BenchmarkData {
     };
   };
 }
+
+export interface AuditRecord {
+  id: number;
+  title: string;
+  language: string;
+  source: string;
+  verdict: string;
+  probability: number;
+  createdAt: string;
+}
+
+export interface AuthResponse {
+  message: string;
+  username: string;
+  token?: string;
+}

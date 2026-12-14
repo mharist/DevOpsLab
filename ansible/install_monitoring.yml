@@ -1,0 +1,36 @@
+---
+- name: Install and Verify Monitoring Package Across All Running Containers
+  hosts: app_containers
+  gather_facts: false
+
+  tasks:
+    - name: Detect package manager in container
+      ansible.builtin.raw: |
+        if command -v apt-get >/dev/null 2>&1; then echo "apt";
+        elif command -v apk >/dev/null 2>&1; then echo "apk";
+        else echo "unknown"; fi
+      register: pkg_mgr
+      changed_when: false
+
+    - name: Install curl monitoring/diagnostic tool on Debian/Ubuntu containers
+      ansible.builtin.raw: |
+        export DEBIAN_FRONTEND=noninteractive
+        apt-get update -qq && apt-get install -y -qq curl
+      when: "'apt' in pkg_mgr.stdout"
+      register: apt_install
+      changed_when: "'0 newly installed' not in apt_install.stdout"
+
+    - name: Install curl monitoring/diagnostic tool on Alpine containers
+      ansible.builtin.raw: apk add --no-cache curl
+      when: "'apk' in pkg_mgr.stdout"
+      register: apk_install
+      changed_when: "'OK' in apk_install.stdout"
+
+    - name: Verify curl is installed and executable across every container
+      ansible.builtin.raw: curl --version | head -n 1
+      register: curl_verify
+      changed_when: false
+
+    - name: Display verification output
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} -> {{ curl_verify.stdout | trim }}"

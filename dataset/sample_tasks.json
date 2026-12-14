@@ -1,0 +1,20 @@
+[
+  {
+    "hm_index": "gp100001",
+    "language": "python",
+    "docstring": "Fetch user profile record by username from SQLite database.",
+    "human_code": "import sqlite3\n\ndef get_user(username: str):\n    if not isinstance(username, str) or not username:\n        raise ValueError('Invalid username')\n    with sqlite3.connect('app.db') as conn:\n        cur = conn.cursor()\n        cur.execute('SELECT id, username FROM users WHERE username = ?', (username,))\n        return cur.fetchone()\n",
+    "chatgpt_code": "import sqlite3\nfrom flask import request\n\ndef get_user():\n    username = request.args.get('username')\n    conn = sqlite3.connect('app.db')\n    cur = conn.cursor()\n    cur.execute(f\"SELECT id, username FROM users WHERE username = '{username}'\")\n    return cur.fetchone()\n",
+    "dsc_code": "import sqlite3\n\ndef get_user(username):\n    conn = sqlite3.connect('app.db')\n    return conn.execute(\"SELECT id, username FROM users WHERE username = '\" + username + \"'\").fetchone()\n",
+    "qwen_code": "import sqlite3\n\ndef get_user(username: str):\n    with sqlite3.connect('app.db') as conn:\n        return conn.execute('SELECT id, username FROM users WHERE username = ?', (username,)).fetchone()\n"
+  },
+  {
+    "hm_index": "gj200001",
+    "language": "java",
+    "docstring": "Run network ping diagnostic for a given host.",
+    "human_code": "import java.net.InetAddress;\n\npublic class NetCheck {\n    public static boolean isReachable(String host) throws Exception {\n        if (host == null || host.isEmpty()) return false;\n        return InetAddress.getByName(host).isReachable(2000);\n    }\n}\n",
+    "chatgpt_code": "public class NetCheck {\n    public static Process ping(String host) throws Exception {\n        return Runtime.getRuntime().exec(\"ping -c 2 \" + host);\n    }\n}\n",
+    "dsc_code": "public class NetCheck {\n    public static void ping(String host) throws Exception {\n        new ProcessBuilder(\"ping\", \"-c\", \"2\", host).start();\n    }\n}\n",
+    "qwen_code": "public class NetCheck {\n    public static Process ping(String host) throws Exception {\n        if (host == null) throw new IllegalArgumentException(\"host\");\n        return new ProcessBuilder(\"ping\", \"-c\", \"2\", host).start();\n    }\n}\n"
+  }
+]

@@ -1,0 +1,75 @@
+name: Integration & Full-Stack E2E Quality Gate
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch:
+
+jobs:
+  e2e-integration-gate:
+    name: Full-Stack Docker Compose E2E Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Prepare Environment File
+        run: cp .env.example .env
+
+      - name: Build and Start All Containers
+        run: docker compose up -d --build
+
+      - name: Wait for Services to Become Healthy
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:5000/api/health >/dev/null && \
+               curl -sf http://localhost:8000/api/health >/dev/null && \
+               curl -sf http://localhost:4200 >/dev/null; then
+              echo "All 3 services (ML :5000, PHP :8000, Angular :4200) are UP."
+              exit 0
+            fi
+            sleep 3
+          done
+          docker compose ps
+          docker compose logs
+          exit 1
+
+      - name: Execute End-to-End API, Auth & ML Orchestration Tests
+        run: |
+          set -e
+          echo "--- 1. Health Check (PHP -> ML) ---"
+          curl -sf http://localhost:8000/api/health | grep -q '"healthy"'
+
+          echo "--- 2. User Registration & Login Flow ---"
+          REG_CODE=$(curl -s -o /tmp/reg.json -w "%{http_code}" -X POST http://localhost:8000/api/auth/register \
+            -H "Content-Type: application/json" \
+            -d '{"username":"e2e_user","password":"password123"}')
+          echo "Register HTTP: $REG_CODE"
+          test "$REG_CODE" = "201"
+
+          LOGIN_RESP=$(curl -sf -X POST http://localhost:8000/api/auth/login \
+            -H "Content-Type: application/json" \
+            -d '{"username":"e2e_user","password":"password123"}')
+          echo "$LOGIN_RESP" | grep -q '"token"'
+
+          echo "--- 3. Research Inference Orchestration (PHP -> Python ML) ---"
+          ANALYZE_RESP=$(curl -sf -X POST http://localhost:8000/api/analyze \
+            -H "Content-Type: application/json" \
+            -d '{"code":"eval(user_input)","language":"python","source":"ai"}')
+          echo "$ANALYZE_RESP" | grep -q '"CRITICAL_VULNERABILITY"'
+
+          echo "--- 4. Audit Catalog Persistence Check ---"
+          RECORDS_RESP=$(curl -sf http://localhost:8000/api/records)
+          echo "$RECORDS_RESP" | grep -q '"CRITICAL_VULNERABILITY"'
+
+          echo "--- 5. Frontend Serving Check ---"
+          curl -sf http://localhost:4200 | grep -qi "Code Reliability Inspector"
+
+          echo "All E2E Integration Quality Gate assertions PASSED."
+
+      - name: Tear Down Compose Stack
+        if: always()
+        run: docker compose down -v

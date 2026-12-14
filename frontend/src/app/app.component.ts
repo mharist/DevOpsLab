@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../services/api.service';
-import { AnalysisResult, BenchmarkData, CodeSample } from '../models/types';
+import { AnalysisResult, AuditRecord, BenchmarkData, CodeSample } from '../models/types';
 
 @Component({
   selector: 'app-root',
@@ -24,9 +24,16 @@ export class AppComponent implements OnInit {
   samples: CodeSample[] = [];
   benchmarkData: BenchmarkData | null = null;
   analysisResult: AnalysisResult | null = null;
+  auditRecords: AuditRecord[] = [];
   isLoading: boolean = false;
   isBackendConnected: boolean = false;
   errorMessage: string = '';
+
+  // PHP Auth & Session state
+  authUsername: string = '';
+  authPassword: string = '';
+  loggedInUser: string = '';
+  authStatusMessage: string = '';
 
   constructor(private apiService: ApiService) {}
 
@@ -34,6 +41,7 @@ export class AppComponent implements OnInit {
     this.checkBackendHealth();
     this.loadSamples();
     this.loadBenchmark();
+    this.loadRecords();
   }
 
   checkBackendHealth(): void {
@@ -72,6 +80,42 @@ export class AppComponent implements OnInit {
     });
   }
 
+  loadRecords(): void {
+    this.apiService.getRecords().subscribe({
+      next: (records) => {
+        this.auditRecords = records.slice(-5).reverse();
+      },
+      error: (err) => {
+        console.error('Could not load audit records', err);
+      }
+    });
+  }
+
+  registerUser(): void {
+    this.authStatusMessage = '';
+    this.apiService.register(this.authUsername, this.authPassword).subscribe({
+      next: (res) => {
+        this.authStatusMessage = res.message;
+      },
+      error: (err) => {
+        this.authStatusMessage = err?.error?.error || 'Registration failed.';
+      }
+    });
+  }
+
+  loginUser(): void {
+    this.authStatusMessage = '';
+    this.apiService.login(this.authUsername, this.authPassword).subscribe({
+      next: (res) => {
+        this.loggedInUser = res.username;
+        this.authStatusMessage = `Signed in as ${res.username}`;
+      },
+      error: (err) => {
+        this.authStatusMessage = err?.error?.error || 'Login failed.';
+      }
+    });
+  }
+
   onSampleSelect(event: Event): void {
     const select = event.target as HTMLSelectElement;
     const sample = this.samples.find(s => s.id === select.value);
@@ -102,10 +146,11 @@ export class AppComponent implements OnInit {
         this.analysisResult = res;
         this.isLoading = false;
         this.isBackendConnected = true;
+        this.loadRecords();
       },
       error: (err) => {
         this.isLoading = false;
-        this.errorMessage = 'Analysis request failed. Ensure the Flask backend is running on http://127.0.0.1:5000.';
+        this.errorMessage = 'Analysis request failed. Ensure the PHP gateway (:8000) and ML service (:5000) are running.';
         console.error('Analysis error', err);
       }
     });

@@ -27,7 +27,7 @@
 
       <div class="status-indicator" [class.connected]="isBackendConnected">
         <span class="status-dot"></span>
-        <span class="status-text">{{ isBackendConnected ? 'Flask Engine Ready' : 'Connecting to API...' }}</span>
+        <span class="status-text">{{ isBackendConnected ? 'PHP + ML Engine Ready' : 'Connecting to API...' }}</span>
       </div>
     </div>
   </header>
@@ -122,6 +122,31 @@
 
           <div *ngIf="errorMessage" class="error-banner">
             Error: {{ errorMessage }}
+          </div>
+
+          <!-- PHP Session & Audit Record Catalog -->
+          <div class="php-gateway-box">
+            <div class="card-header-simple">
+              <h4>PHP Session &amp; Audit Catalog</h4>
+              <span class="card-meta" *ngIf="loggedInUser">User: {{ loggedInUser }}</span>
+            </div>
+            <div class="auth-row">
+              <input type="text" class="custom-input" [(ngModel)]="authUsername" placeholder="Username">
+              <input type="password" class="custom-input" [(ngModel)]="authPassword" placeholder="Password">
+              <button class="btn btn-secondary" type="button" (click)="registerUser()">Register</button>
+              <button class="btn btn-secondary" type="button" (click)="loginUser()">Login</button>
+            </div>
+            <div class="auth-status" *ngIf="authStatusMessage">{{ authStatusMessage }}</div>
+            <div class="records-list" *ngIf="auditRecords.length > 0">
+              <div class="record-item" *ngFor="let rec of auditRecords">
+                <span>#{{ rec.id }} {{ rec.title }}</span>
+                <span class="badge" [class.badge-danger]="rec.verdict === 'CRITICAL_VULNERABILITY'"
+                  [class.badge-success]="rec.verdict === 'BENIGN'"
+                  [class.badge-warning]="rec.verdict === 'SUSPICIOUS_COMPLEXITY'">
+                  {{ rec.verdict }}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
 

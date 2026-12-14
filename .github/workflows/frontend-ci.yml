@@ -1,0 +1,45 @@
+name: Frontend Angular CI
+
+on:
+  push:
+    branches: [ main, develop, 'feature/*' ]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-ci.yml'
+  pull_request:
+    branches: [ main, develop ]
+    paths:
+      - 'frontend/**'
+  workflow_dispatch:
+
+jobs:
+  angular-frontend-ci:
+    name: TypeScript Check & Angular Production Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Frontend Dependencies
+        working-directory: frontend
+        run: npm install
+
+      - name: TypeScript Compilation Check
+        working-directory: frontend
+        run: npx tsc --noEmit
+
+      - name: Build Production Bundle
+        working-directory: frontend
+        run: npm run build
+
+      - name: Archive Frontend Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist-artifact
+          path: frontend/dist/

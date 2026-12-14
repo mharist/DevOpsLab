@@ -7,11 +7,12 @@
       "version": "20"
     }
   },
-  "forwardPorts": [5000, 5001, 8080, 4200],
+  "forwardPorts": [4200, 8000, 5000, 5001, 8080],
   "portsAttributes": {
-    "5000": { "label": "Flask v1 (Lab 11 / DevOpsLab)", "onAutoForward": "notify" },
+    "4200": { "label": "Angular Frontend", "onAutoForward": "notify" },
+    "8000": { "label": "PHP Orchestration Gateway", "onAutoForward": "notify" },
+    "5000": { "label": "Python ML Service / Flask v1", "onAutoForward": "notify" },
     "5001": { "label": "Flask v2 (Lab 11 /info)", "onAutoForward": "notify" },
-    "8080": { "label": "NGINX (Lab 11)", "onAutoForward": "notify" },
-    "4200": { "label": "Angular Dev", "onAutoForward": "silent" }
+    "8080": { "label": "NGINX (Lab 11)", "onAutoForward": "silent" }
   }
 }

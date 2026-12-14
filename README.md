@@ -87,19 +87,37 @@ The full Colab/Python replication pipeline is located in `notebooks/`:
 - `notebooks/04_lightgbm_classifier.ipynb` — LightGBM baseline comparison
 - `notebooks/05_random_forest_classifier.ipynb` — Random Forest + SMOTE baseline comparison
 
-### 4. Interactive Early-Warning Triage Dashboard (Local or Docker Compose)
-To run the local Flask API & dashboard:
-```bash
-python run_app.py
+### 4. Multi-Technology Architecture & Docker Compose Guide
+```text
+Browser (Angular 18 :4200) ──HTTP+JSON──▶ PHP 8.2 Gateway (:8000) ──Docker Bridge──▶ Python ML Service (:5000)
+                                          (Auth, Catalog, Orchestration)            (54 Features, XGBoost, SHAP)
 ```
-Open [http://127.0.0.1:5000/](http://127.0.0.1:5000/) in your browser.
 
-To run the full Angular + Flask stack via Docker Compose:
+Copy `.env.example` to `.env` and start all three services simultaneously:
 ```bash
-docker compose up --build
+cp .env.example .env
+docker compose up -d --build
+docker compose ps
 ```
-- Angular Frontend: `http://localhost:4200`
-- Flask REST API: `http://localhost:5000`
+- **Angular Frontend:** `http://localhost:4200`
+- **PHP Orchestration Gateway:** `http://localhost:8000/api/health`
+- **Python ML Microservice:** `http://localhost:5000/api/health`
+
+### 5. Decoupled & Combined CI/CD Pipelines
+- **Backend PHP CI (`.github/workflows/backend-ci.yml`):** Path-filtered on `backend-php/**` (`composer install`, `php -l`, PHPStan, PHPUnit).
+- **Frontend Angular CI (`.github/workflows/frontend-ci.yml`):** Path-filtered on `frontend/**` (`npm install`, `tsc --noEmit`, `ng build`).
+- **Combined E2E Quality Gate (`.github/workflows/integration-e2e.yml`):** Boots `ml-service`, `backend-php`, and `frontend` via Docker Compose and verifies registration, login, ML inference orchestration, catalog persistence, and UI serving.
+
+### 6. AWS EC2 Deployment & Ansible Container Configuration
+1. **AWS EC2:** Provision Ubuntu EC2 with Docker Engine + Compose plugin and least-privilege Security Group (ports `22`, `80`, `443`, `4200`, `8000`), then run `docker compose up -d --build`.
+2. **Ansible:** Run the idempotent monitoring playbook across all running containers:
+   ```bash
+   ansible-playbook -i ansible/inventory.ini ansible/install_monitoring.yml
+   ```
+
+### 7. Research Manuscript (`paper/`)
+- **LaTeX Source:** [`paper/main.tex`](paper/main.tex) (IEEEtran conference format)
+- **Compiled PDF:** `paper/Journal_Manuscript.pdf` (compile `paper/main.tex` in Overleaf)
 
 > **Note on Experimental Cohorts:** The web dashboard and `docs/FINAL_MODEL_RESULTS.md` use the full-corpus ISSRE baseline (`F3` threshold `τ* = 0.82`, `1,978,275` functions), while `configs/model_config.json` and `docs/PAPER_MANUSCRIPT.md` report the audited cohort evaluation (`τ* = 0.38`, `ROC-AUC = 0.7961`, `PR-AUC = 0.3164`).
 
